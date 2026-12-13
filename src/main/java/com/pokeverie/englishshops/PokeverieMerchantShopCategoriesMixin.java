@@ -2,10 +2,12 @@ package com.pokeverie.englishshops;
 
 import java.util.Map;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-@Mixin(targets = "com.p1nero.pokeverie.entity.merchant.PokeverieMerchantShops")
+@Pseudo
+@Mixin(targets = "com.p1nero.pokeverie.entity.merchant.PokeverieMerchantShops", remap = false)
 public abstract class PokeverieMerchantShopCategoriesMixin {
     private static final Map<String, String> ENGLISH = Map.ofEntries(
         Map.entry("体型精华", "Size Essences"),
@@ -37,9 +39,11 @@ public abstract class PokeverieMerchantShopCategoriesMixin {
         method = "category(Ljava/lang/String;[Lfr/harmex/cobbledollars/common/api/shop/Offer;)Lfr/harmex/cobbledollars/common/api/shop/Category;",
         at = @At(
             value = "INVOKE",
-            target = "Lfr/harmex/cobbledollars/common/api/shop/Category;<init>(Ljava/lang/String;Ljava/util/List;)V"
+            target = "Lfr/harmex/cobbledollars/common/api/shop/Category;<init>(Ljava/lang/String;Ljava/util/List;)V",
+            remap = false
         ),
-        index = 0
+        index = 0,
+        remap = false
     )
     private static String translateHelperCategory(String original) {
         return englishCategory(original);
@@ -49,9 +53,11 @@ public abstract class PokeverieMerchantShopCategoriesMixin {
         method = "smartphoneShop()Lfr/harmex/cobbledollars/common/api/shop/Shop;",
         at = @At(
             value = "INVOKE",
-            target = "Lfr/harmex/cobbledollars/common/api/shop/Category;<init>(Ljava/lang/String;Ljava/util/List;)V"
+            target = "Lfr/harmex/cobbledollars/common/api/shop/Category;<init>(Ljava/lang/String;Ljava/util/List;)V",
+            remap = false
         ),
-        index = 0
+        index = 0,
+        remap = false
     )
     private static String translateSmartphoneCategory(String original) {
         return englishCategory(original);

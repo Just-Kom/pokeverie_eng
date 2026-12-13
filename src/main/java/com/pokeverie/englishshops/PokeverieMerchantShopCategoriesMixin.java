@@ -1,4 +1,4 @@
-package com.pokeverie.englishshops;
+package com.pokeverie.englishshops.mixin;
 
 import java.util.Map;
 import org.spongepowered.asm.mixin.Mixin;

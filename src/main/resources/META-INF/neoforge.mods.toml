@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="pokeverie_english_shop_categories"
+version="1.0.0"
+displayName="Pokeverie English Shop Categories"
+description='''Translates Pokeverie merchant shop category names into English.'''
+
+[[mixins]]
+config="pokeverie_english_shop_categories.mixins.json"
+
+[[dependencies.pokeverie_english_shop_categories]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pokeverie_english_shop_categories]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pokeverie_english_shop_categories]]
+modId="pokeverie"
+type="required"
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.pokeverie_english_shop_categories]]
+modId="cobbledollars"
+type="required"
+versionRange="[2.0.0,)"
+ordering="AFTER"
+side="BOTH"

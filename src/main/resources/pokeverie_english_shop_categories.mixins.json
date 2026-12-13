@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.pokeverie.englishshops",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PokeverieMerchantShopCategoriesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
